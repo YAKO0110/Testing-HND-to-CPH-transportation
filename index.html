@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台北 — 羽田 — 哥本哈根 — 羅馬｜6人雙城轉機行動看板</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f3d68;
+      --primary-light: #e6eff8;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 61, 104, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2b4c 0%, #164e87 100%);
+      color: #ffffff;
+      padding: 32px 20px 28px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .route-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .route-node {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .route-arrow {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Core Rules Banner */
+    .core-alerts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: -18px;
+      margin-bottom: 24px;
+    }
+
+    .alert-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert-card.teal {
+      border-left-color: var(--teal);
+    }
+
+    .alert-card .alert-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .alert-card p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .tag-blue { background: var(--primary-light); color: var(--primary); }
+    .tag-amber { background: var(--accent-light); color: #92400e; }
+    .tag-teal { background: var(--teal-light); color: #115e59; }
+
+    /* Flight Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 3px solid #cbd5e1;
+      margin-left: 8px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .tl-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -32px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .tl-dot.accent {
+      background: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .tl-time {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .tl-desc {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Grid Cards for Hotels & Restaurants */
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .option-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-box.recommended {
+      border: 2px solid var(--primary);
+      background: #f8fbff;
+    }
+
+    .option-box h4 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .option-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .option-body {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .checklist li:hover {
+      background: var(--primary-light);
+    }
+
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checklist li.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      background: var(--teal);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .note-box {
+      background: var(--accent-light);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">6 位成人同行｜聯程機票｜雙城轉機攻略</div>
+    <h1>台北 — 羽田 — 哥本哈根 — 羅馬 轉機行動看板</h1>
+    <p>6/11（五）出發至 6/13（日）抵達羅馬，整合航班時刻、行李直掛原則、兩晚住宿與新港半日遊動線</p>
+    <div class="route-bar">
+      <div class="route-node">TSA 台北松山<br><small>6/11 16:20</small></div>
+      <div class="route-arrow">✈ BR190 →</div>
+      <div class="route-node">HND 東京羽田 T3<br><small>過夜 14.5 小時</small></div>
+      <div class="route-arrow">✈ SK984 →</div>
+      <div class="route-node">CPH 哥本哈根 T3<br><small>過夜＋半日遊 15 小時</small></div>
+      <div class="route-arrow">✈ SAS →</div>
+      <div class="route-node">FCO 羅馬機場 T1<br><small>6/13 11:05 抵達</small></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Core Principles -->
+    <div class="core-alerts">
+      <div class="alert-card">
+        <div class="alert-title">🧳 核心原則 1：托運行李直掛羅馬（FCO）</div>
+        <p>四段航班開在同一張聯程機票，6/11 在松山機場（TSA）報到時請向長榮地勤確認<strong>「行李直掛 FCO」</strong>並核對行李條代碼，羽田與哥本哈根兩晚皆無需領出大行李箱。</p>
+      </div>
+      <div class="alert-card teal">
+        <div class="alert-title">🎒 核心原則 2：隨身登機箱分裝</div>
+        <p>出發前請務必將<strong>兩晚（6/11 東京、6/12 哥本哈根）的換洗衣物、盥洗用品、常備藥與充電器</strong>統一裝入手提登機箱，下機即可輕鬆出關。</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('tab-all', this)">📋 航班總覽</button>
+      <button class="tab-btn" onclick="switchTab('tab-hnd', this)">🇯🇵 第一站：6/11 東京羽田</button>
+      <button class="tab-btn" onclick="switchTab('tab-cph', this)">🇩🇰 第二站：6/12 哥本哈根</button>
+      <button class="tab-btn" onclick="switchTab('tab-fco', this)">🇮🇹 第三站：6/13 飛往羅馬</button>
+      <button class="tab-btn" onclick="switchTab('tab-check', this)">✅ 6人行前與轉機清單</button>
+    </div>
+
+    <!-- TAB 1: Flight Overview -->
+    <div id="tab-all" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">去程航班與行李直掛總表（6 位成人）</div>
+          <span class="tag tag-blue">同一訂單聯程票</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>航段</th>
+                <th>日期（星期）</th>
+                <th>起飛 → 抵達時間</th>
+                <th>航班與航廈</th>
+                <th>艙等與通關／行李重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第 1 程</strong></td>
+                <td>6/11（五）</td>
+                <td>16:20 TSA → 20:20 HND</td>
+                <td>長榮航空 <strong>BR190</strong><br><small>松山 T1 → 羽田 T3</small></td>
+                <td>商務艙 D；TSA 報到確認行李直掛 <strong>FCO</strong>，僅帶隨身登機箱入境日本</td>
+              </tr>
+              <tr>
+                <td><strong>第 2 程</strong></td>
+                <td>6/12（六）</td>
+                <td>11:05 HND → 17:30 CPH</td>
+                <td>北歐航空 <strong>SK984</strong><br><small>羽田 T3 → 哥本哈根 T3</small></td>
+                <td>商務艙；早上可使用羽田 T3 <strong>ANA Lounge</strong>；抵達哥本哈根辦理<strong>申根首站入境</strong></td>
+              </tr>
+              <tr>
+                <td><strong>轉機段</strong></td>
+                <td>6/13（日）</td>
+                <td>08:30 CPH → 11:05 FCO</td>
+                <td>北歐航空 SAS<br><small>哥本哈根 T3 → 羅馬 T1</small></td>
+                <td>SAS Plus 豪經艙；申根區內航線免過海關，抵達羅馬提領直掛大行李</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          💡 <strong>時間軸優勢：</strong>羽田（20:20 抵 → 隔日 11:05 飛，停留 14.5 小時）與哥本哈根（17:30 抵 → 隔日 08:30 飛，停留 15 小時）時間都非常充裕，加上無大行李負擔，兩晚都能好好進飯店睡一覺！
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Tokyo Haneda -->
+    <div id="tab-hnd" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">第一站：6/11（五）東京羽田機場過夜（停留 14.5 小時）</div>
+          <span class="tag tag-amber">訂 3 間雙人房</span>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">🏨 羽田周邊推薦住宿（控制預算＋快速往返 T3）</h3>
+        <div class="option-grid" style="margin-bottom:22px;">
+          <div class="option-box recommended">
+            <div>
+              <span class="tag tag-blue" style="margin-bottom:6px;">預算與便利首選</span>
+              <h4>APA 飯店 羽田穴守稻荷站前</h4>
+              <div class="option-meta">京急空港線 2 站（約 4 分鐘）｜車站步行 1 分鐘</div>
+              <div class="option-body">無接駁車但搭電車極快；清晨 05:00 即供應早餐，飯店對面有超商（7-11）與超市，6 人訂 3 間雙人房分攤最划算。</div>
+            </div>
+          </div>
+          <div class="option-box">
+            <div>
+              <span class="tag tag-teal" style="margin-bottom:6px;">有大浴場＋清晨接駁</span>
+              <h4>KEIKYU EX INN 羽田創新城</h4>
+              <div class="option-meta">天空橋站（距 T3 僅 1 站 / 3 分鐘）｜出站即達</div>
+              <div class="option-body">晚上搭單軌或京急線 1 站直達，館內設有 5 樓大浴場可泡湯放鬆，隔天清晨有免預約免費接駁車送往 T3。</div>
+            </div>
+          </div>
+          <div class="option-box">
+            <div>
+              <span class="tag tag-teal" style="margin-bottom:6px;">雙向接駁＋寬敞房型</span>
+              <h4>東京羽田日航都市酒店</h4>
+              <div class="option-meta">穴守稻荷站步行 3 分鐘｜距 T3 約 2 站</div>
+              <div class="option-body">晚上 22:00 後在 T3 有免費接駁車，清晨 04:00 起送回 T3；房間較寬敞，05:00 即供應高評價自助早餐。</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">⏱️ 羽田過夜行動時間軸</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">6/11 20:20 – 21:15｜下機入境與買宵夜</div>
+            <div class="tl-desc">BR190 降落羽田 T3。因大行李直掛羅馬，只需帶隨身登機箱入境，出關極快。先在 T3 便利商店買好宵夜，再搭京急線 2 站（往市區方向）至「穴守稻荷站」辦理入住。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">6/12 08:00 – 08:30｜退房返回羽田 T3</div>
+            <div class="tl-desc">睡飽後於 08:00 左右退房，搭京急線 2 站（約 4 分鐘）回到羽田 T3，約 <strong>08:40</strong> 抵達出境大廳即可（起飛前 2 小時 25 分，無托運行李非常從容）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot accent"></div>
+            <div class="tl-time">6/12 08:40 – 10:35｜報到確認＆ANA Lounge 貴賓室</div>
+            <div class="tl-desc">前往北歐航空（SAS）櫃檯確認登機證 → 通過安檢 → 憑 <strong>SK984 商務艙登機證</strong> 免費進入合作夥伴 <strong>ANA Lounge 貴賓室</strong>享用現煮熱食、淋浴與休息，準備 11:05 起飛。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Copenhagen -->
+    <div id="tab-cph" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">第二站：6/12（六）哥本哈根過夜＋新港半日快閃（停留 15 小時）</div>
+          <span class="tag tag-teal">約 22:00 才天黑</span>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">🏨 哥本哈根機場直通住宿推薦（訂 3 間雙人房）</h3>
+        <div class="option-grid" style="margin-bottom:22px;">
+          <div class="option-box recommended">
+            <div>
+              <span class="tag tag-blue" style="margin-bottom:6px;">最省力＋CP值首選</span>
+              <h4>Comfort Hotel Copenhagen Airport</h4>
+              <div class="option-meta">T3 室內空橋步行 3–5 分鐘｜緊鄰地鐵與火車站</div>
+              <div class="option-body">6 人訂 3 間房價格最親民，有 10 樓跑道景觀酒吧，且凌晨 03:00 起即供應 Early Bird 早餐，隔天清晨走路進航廈零壓力。</div>
+            </div>
+          </div>
+          <div class="option-box">
+            <div>
+              <span class="tag tag-amber" style="margin-bottom:6px;">升級寬敞首選</span>
+              <h4>Clarion Hotel Copenhagen Airport</h4>
+              <div class="option-meta">T3 室內空橋步行 2 分鐘｜位置最近</div>
+              <div class="option-body">標準房面積達 30㎡ 以上非常寬敞，早餐極為豐盛，適合想在長途洲際飛行後徹底放鬆休息的成員。</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">🍽️ 新港（Nyhavn）6 人聚餐推薦（務必提前 2–4 週線上訂「室內 6 人桌」）</h3>
+        <div class="option-grid" style="margin-bottom:22px;">
+          <div class="option-box recommended">
+            <div>
+              <span class="tag tag-blue" style="margin-bottom:6px;">新港高分道地首選</span>
+              <h4>Hyttefadet（Nyhavn 25）</h4>
+              <div class="option-meta">評價 4.5★｜人均約 270–470 DKK</div>
+              <div class="option-body">1734 年歷史建築小酒館，必點丹麥國民美食「香脆五花肉佐巴西里白醬（Stegt Flæsk）」、丹麥肉丸與炸魚排「流星（Stjerneskud）」。</div>
+            </div>
+          </div>
+          <div class="option-box">
+            <div>
+              <span class="tag tag-amber" style="margin-bottom:6px;">百年老屋包廂感</span>
+              <h4>Nyhavns Færgekro（Nyhavn 5）</h4>
+              <div class="option-meta">評價 4.1★｜人均約 300–550 DKK</div>
+              <div class="option-body">百年航運售票處改建，2 樓設有古典聚會區適合 6 人團體，提供 3 道式經典丹麥晚餐套餐（425 DKK）及自製草本烈酒。</div>
+            </div>
+          </div>
+          <div class="option-box">
+            <div>
+              <span class="tag tag-teal" style="margin-bottom:6px;">海鮮拼盤分食首選</span>
+              <h4>Restaurant Havfruen（Nyhavn 39）</h4>
+              <div class="option-meta">評價 4.4★｜人均約 350–600 DKK</div>
+              <div class="option-body">主打丹麥海域直送漁獲，推薦多人分食「綜合海鮮拼盤（雙人份 575 DKK，含生蠔、龍蝦、蟹鉗與甜蝦）」及淡菜薯條。</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--primary); margin-bottom:12px;">⏱️ 6/12 傍晚市區半日快閃時間軸</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">17:30 – 18:45｜申根入境 → 放行李 → 搭地鐵進市區</div>
+            <div class="tl-desc">哥本哈根是進入歐洲<strong>申根區的第一站</strong>，需辦理入境護照查驗。出關後步行 3 分鐘進機場飯店寄放登機箱，隨即於 T3 搭地鐵 <strong>M2 線</strong>（約 15 分鐘直達 <strong>Kongens Nytorv 國王新廣場站</strong>）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot accent"></div>
+            <div class="tl-time">19:00 – 20:30｜新港（Nyhavn）運河夕陽與晚餐</div>
+            <div class="tl-desc">地鐵出站步行 2 分鐘即達新港彩色木屋運河畔，6 月中旬此時正值金色黃昏。入座預訂好的餐廳享用晚餐（<strong>小提醒：點自來水 Tap Water 免費，帳單已含服務費免給小費</strong>）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">20:30 – 22:00｜Strøget 徒步區＆趣伏里公園（Tivoli）夜色</div>
+            <div class="tl-desc">餐後沿歐洲最長行人徒步區 <strong>Strøget</strong> 散步至<strong>哥本哈根中央車站（København H）</strong>旁的 <strong>Tivoli 趣伏里公園</strong>欣賞童話燈火夜景。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">22:00 – 22:30｜搭 DSB 火車返回機場飯店</div>
+            <div class="tl-desc">從中央車站搭乘 <strong>DSB 火車</strong>（僅 13 分鐘直達機場 T3）返回飯店洗漱休息，睡足 7 小時。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Copenhagen to Rome -->
+    <div id="tab-fco" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">第三站：6/13（日）清晨登機與飛往羅馬動線</div>
+          <span class="tag tag-blue">申根區內航線免海關</span>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">06:15 – 06:45｜飯店退房步行進 T3</div>
+            <div class="tl-desc">從 Comfort Hotel 或 Clarion Hotel 走室內連通空橋僅 2–5 分鐘即達哥本哈根機場第 3 航廈（T3），無需托運大行李，直接前往安檢區。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot accent"></div>
+            <div class="tl-time">06:45 – 07:05｜CPH Express（Fast Track）快速通關</div>
+            <div class="tl-desc">前往中央安檢區<strong>最左側（靠近 T3 側，Track 1 / 10 號通道旁）</strong>尋找「<strong>CPH Express / Fast Track</strong>」專屬閘門，掃描 SAS Plus 登機證即可快速通過安檢。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot accent"></div>
+            <div class="tl-time">07:10 – 08:00｜Pier C 入口處 SAS Lounge 貴賓室</div>
+            <div class="tl-desc">通過安檢後往 <strong>C 區登機門（Pier C）入口處</strong>（護照查驗櫃檯正對面，飛羅馬免過護照查驗）前往 <strong>SAS Lounge</strong>。<br><strong>【重要提醒】</strong>刷登機證時請一併出示前段<strong>「東京—哥本哈根（SK984）商務艙」登機證存根</strong>爭取轉機免費入場；若現場判定短程段未含，亦可現場加購（約 349 DKK / 人）。</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">08:30 – 11:05｜飛抵羅馬菲烏米奇諾機場（FCO T1）</div>
+            <div class="tl-desc">飛行時間約 2 小時 35 分。抵達羅馬 FCO 第一航廈後，前往行李轉盤提領在台北直掛的 6 人份大行李箱，正式展開義大利之旅！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Interactive Checklist -->
+    <div id="tab-check" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">6 人行前與轉機必備檢查清單（可點擊勾選）</div>
+          <span id="check-count" class="tag tag-teal">已完成 0 / 8</span>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <ul class="checklist" id="checklist-items">
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【行前訂房】</strong>預訂 6/11（五）晚間東京羽田周邊飯店「3 間雙人房」（如 APA 飯店 羽田穴守稻荷站前）。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【行前訂房】</strong>預訂 6/12（六）晚間哥本哈根機場直通飯店「3 間雙人房」（如 Comfort Hotel Copenhagen Airport）。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【行前訂位】</strong>提前 2–4 週線上預訂 6/12（六）19:00 新港餐廳「室內 6 人桌」（Hyttefadet 或 Nyhavns Færgekro）。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【行李分裝】</strong>將 6/11（東京）與 6/12（哥本哈根）兩晚換洗衣物、盥洗用品與充電器裝入「隨身登機箱」。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【6/11 松山報到】</strong>向長榮地勤確認「托運行李直掛羅馬（FCO）」並拍照留存行李條存根。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【6/12 羽田保留票根】</strong>搭乘 SK984 商務艙後，妥善保留紙本登機證存根（隔天在哥本哈根進 SAS 貴賓室備用）。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【6/12 哥本哈根入境】</strong>備妥護照與回程機票／義大利住宿證明，於申根首站哥本哈根完成入境查驗。</span>
+          </li>
+          <li onclick="toggleCheck(this)">
+            <input type="checkbox" onclick="event.stopPropagation(); updateProgress();" />
+            <span><strong>【6/13 羅馬領行李】</strong>抵達羅馬 FCO T1 後，核對行李轉盤並確認 6 人份直掛大行李全數領齊。</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      台北 — 羽田 — 哥本哈根 — 羅馬 6人雙城轉機行程看板｜可離線開啟使用
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleCheck(li) {
+      const cb = li.querySelector('input[type="checkbox"]');
+      cb.checked = !cb.checked;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const items = document.querySelectorAll('#checklist-items li');
+      let checkedCount = 0;
+      items.forEach(li => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        if (cb.checked) {
+          li.classList.add('checked');
+          checkedCount++;
+        } else {
+          li.classList.remove('checked');
+        }
+      });
+      const total = items.length;
+      document.getElementById('check-count').textContent = `已完成 ${checkedCount} / ${total}`;
+      document.getElementById('progress-fill').style.width = `${(checkedCount / total) * 100}%`;
+    }
+  </script>
+</body>
+</html>
